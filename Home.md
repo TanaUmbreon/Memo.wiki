@@ -1,3 +1,3 @@
-Welcome to the Memo wiki!
+# 目次
 
 * [Git コマンド](https://github.com/TanaUmbreon/Memo/wiki/GitCommandMemo)
