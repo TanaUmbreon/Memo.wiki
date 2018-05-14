@@ -1,2 +1,2 @@
 * [Home](https://github.com/TanaUmbreon/Memo/wiki)
-  * [Git コマンド]()
+  * [Git コマンド](https://github.com/TanaUmbreon/Memo/wiki/GitCommandMemo)
