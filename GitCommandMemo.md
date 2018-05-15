@@ -5,7 +5,7 @@
 
 ## ベア リポジトリを作成する
 
-```sh
+```bash
 git init --bare --shared
 ```
 
