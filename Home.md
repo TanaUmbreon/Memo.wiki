@@ -1,2 +1,2 @@
 * [Git コマンド](https://github.com/TanaUmbreon/Memo/wiki/GitCommandMemo)
-* コマンドプロンプト
+* [Windows バッチ ファイル](https://github.com/TanaUmbreon/Memo/wiki/WindowsBatchMemo)
