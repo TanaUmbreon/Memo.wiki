@@ -13,3 +13,11 @@ git init --bare --shared
 ```
 git clone [リポジトリのアドレス]
 ```
+
+## アーカイブを作成する
+
+`.gitignore` で指定している無視するファイルや `.git` フォルダを除外して zip にする。
+
+```
+git archive HEAD --output="archive.zip"
+```
