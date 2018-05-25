@@ -43,3 +43,18 @@ GitHub でリポジトリを作成しない場合は以下のリポジトリで�
 .gitignore export-ignore
 .gitattributes export-ignore
 ```
+
+### アーカイブ簡素化 (#1)
+
+バッチファイルで記述する。
+
+```bat
+@echo off
+
+echo 現在の HEAD をアーカイブします。
+
+git archive HEAD --output="archive.zip"
+if errorlevel 1 exit /b
+
+timeout /t 5
+```
