@@ -37,7 +37,7 @@ git diff HEAD --name-only>diff.txt
 git diff master --name-only>diff.txt
 ```
 
-----
+------------------------------------------------------------
 
 ## 運用
 
@@ -59,15 +59,32 @@ GitHub でリポジトリを作成しない場合は以下のリポジトリで�
 
 ### アーカイブ簡素化
 
-バッチファイルで記述する。
+WinBatch & PowerShell で実装。  
+ZIP ファイルの名前に親フォルダの名前を使用したかったので、簡潔に実装できる PowerShell を使用。
+
+archive.ps1 から直接実行すると、設定されている実行ポリシーによっては実行できないので、それを解消する archive.bat から実行すること。
+
+#### archive.bat
 
 ```bat
 @echo off
 
-echo 現在の HEAD をアーカイブします。
+cd /d %~dp0
 
-git archive HEAD --output="archive.zip"
-if errorlevel 1 exit /b
+powershell -NoProfile -ExecutionPolicy Unrestricted .\archive.ps1
 
 timeout /t 5
+exit /b
+```
+
+#### archive.ps1
+
+```powershell
+Write-Output "現在の HEAD をアーカイブします。"
+
+# 親フォルダ名をアーカイブするZIPファイルの名前にする
+$current = Convert-Path .
+$dirName = Split-Path "$current" -Leaf
+
+git archive HEAD --output="$($dirName).zip"
 ```
