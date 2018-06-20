@@ -1,5 +1,7 @@
 * [Home](https://github.com/TanaUmbreon/Memo/wiki)
-  * [Git](./Git)
-  * [Windows バッチ ファイル](./WindowsBatch)
-  * [Transact-SQL](./TransactSql)
+  * Git
+    * [コマンド](./Git-Command)
+    * [運用](./Git-Operation)
+  * [Windows バッチ](./Windows-Batch)
+  * [Transact-SQL (SQL Server)](./Transact-Sql)
   * [Python](./Python)
