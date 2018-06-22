@@ -54,4 +54,21 @@ function GetCurrentDirectoryName()
 {
     return Convert-Path "." | Split-Path -Leaf
 }
+
+<#
+.SYNOPSIS
+Get7ZipPath
+.DESCRIPTION
+この端末にインストールされた 7-Zip の実行ファイルのパスを返します。
+#>
+function Get7ZipPath()
+{
+    $path = Join-Path ${env:ProgramFiles} "7-Zip\7z.exe"
+    if (Test-Path ${path}) { return $path }
+
+    $path = Join-Path ${env:ProgramFiles(x86)} "7-Zip\7z.exe"
+    if (Test-Path ${path}) { return $path }
+
+    throw "7-Zip が見つかりません。"
+}
 ```
