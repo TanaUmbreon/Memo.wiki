@@ -37,13 +37,6 @@ exit /b
 ### archive.ps1
 
 ```powershell
-Write-Output "現在の HEAD をアーカイブします。"
-
-# 親フォルダと同名のZIPファイルでアーカイブ
-$outputName = GetCurrentDirectoryName
-$outputName = $outputName + ".zip"
-git archive HEAD --output="${outputName}"
-
 <#
 .SYNOPSIS
 GetCurrentDirectoryName
@@ -71,4 +64,11 @@ function Get7ZipPath()
 
     throw "7-Zip が見つかりません。"
 }
+
+Write-Output "現在の HEAD をアーカイブします。"
+
+# 親フォルダと同名のZIPファイルでアーカイブ
+$outputName = GetCurrentDirectoryName
+$outputName = $outputName + ".zip"
+git archive HEAD --output="${outputName}"
 ```
