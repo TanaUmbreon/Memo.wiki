@@ -25,3 +25,12 @@ print(f'"{os.path.join(_current_dir, _file_name )}"')
 ## パスがフォルダであることを判定する
 
 `os.path.isdir(path)`
+
+## Windows の DOS コマンドを実行する
+
+```py
+import subprocess
+
+_command = 'echo Hello World!'
+subprocess.Popen(_command, shell=True)
+```
