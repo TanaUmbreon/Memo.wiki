@@ -4,4 +4,6 @@
     * [運用](./Git-Operation)
   * [Windows バッチ](./Windows-Batch)
   * [Transact-SQL (SQL Server)](./Transact-Sql)
-  * [Python](./Python)
+  * Python
+    * [Tips](./Python-Tips)
+    * [命名規則](./Python-Naming)
