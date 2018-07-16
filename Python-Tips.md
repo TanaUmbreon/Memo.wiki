@@ -1,13 +1,8 @@
-# Python
-
-## 命名規則
-
-
 ## フォルダ操作を行う
 
 基本的に `import os` の指定が必要。
 
-### 指定したフォルダ直下のファイルとフォルダの名前の一覧を取得する
+## 指定したフォルダ直下のファイルとフォルダの名前の一覧を取得する
 
 `os.listdir(path)`
 
@@ -17,7 +12,7 @@ for _child in os.listdir(_current_dir):
     print(f'"{_child}"')
 ```
 
-### パスを結合する
+## パスを結合する
 
 `os.path.join(path, *paths)`
 
@@ -27,6 +22,6 @@ _file_name = 'aaa.txt'
 print(f'"{os.path.join(_current_dir, _file_name )}"')
 ```
 
-### パスがフォルダであることを判定する
+## パスがフォルダであることを判定する
 
 `os.path.isdir(path)`
