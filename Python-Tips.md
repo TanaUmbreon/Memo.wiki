@@ -1,5 +1,3 @@
-## フォルダ操作を行う
-
 基本的に `import os` の指定が必要。
 
 ## 指定したフォルダ直下のファイルとフォルダの名前の一覧を取得する
@@ -27,6 +25,8 @@ print(f'"{os.path.join(_current_dir, _file_name )}"')
 `os.path.isdir(path)`
 
 ## Windows の DOS コマンドを実行する
+
+`subprocess.Popen(command, shell)`
 
 ```py
 import subprocess
