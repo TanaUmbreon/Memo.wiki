@@ -17,7 +17,67 @@ if errorlevel 1 exit /b
 ## データのバックアップを自動化
 
 `robocopy` コマンドを活用するとスマートなバックアップタスクを作成する事ができる。  
-実装未記述。
+
+```bat
+@echo off
+
+:: バッチ名 (ログファイル名に使用)
+set BatchName=FullBackup
+
+:: ログフォルダのパス
+set LogDir=.\Logs
+:: ログファイル名 (日別に作成)
+set LogFile=%LogDir%\%BatchName%_%date:~0,4%-%date:~5,2%-%date:~8,2%.log
+:: ログファイルを削除する経過日数
+set LogDeleteDays=30
+
+:: ========================================
+:: 古いログファイルの削除
+:: ========================================
+echo 古いログファイルを削除します。(%LogDeleteDays% 日前)
+echo.
+
+forfiles /P "%LogDir%" /M "*.log" /D -%LogDeleteDays% /C "cmd /c del @path"
+
+:: ========================================
+:: バックアップ
+:: ========================================
+set CopyFrom=C:\timidity
+set CopyTo=E:\Backup\Rowlet\C\timidity
+set ExcludeDir=""
+set ExcludeFile=""
+call :MIRROR
+
+set CopyFrom=C:\Users
+set CopyTo=E:\Backup\C\Users
+set ExcludeDir="Default" "defaultuser0" "*cache*" "Recent" "Temp" "Macromedia" "UnistoreDB" "UPPS" "Packages" "TileDataLayer"
+set ExcludeFile="*NTUSER.DAT*" "*UsrClass.dat*" "*cache*" "*.tmp" "parent.lock"
+call :MIRROR
+
+set CopyFrom=D:\\
+set CopyTo=E:\Backup\D
+set ExcludeDir="System Volume Information" "$RECYCLE.BIN"
+set ExcludeFile=""
+call :MIRROR
+:: ドライブ自体がコピー元になると隠し+システム属性が設定されるので解除する
+attrib -H -S "%CopyTo%"
+
+exit
+
+
+:: ========================================
+:: robocopyによるミラーリング
+:: ========================================
+:MIRROR
+
+echo.
+echo ミラーリングを行います。
+echo [From]"%CopyFrom%"
+echo [To  ]"%CopyTo%"
+
+robocopy "%CopyFrom%" "%CopyTo%" /MIR /R:0 /W:0 /LOG+:"%LogFile%" /NP /NDL /XJD /XJF /XD %ExcludeDir% /XF %ExcludeFile%
+exit /b
+```
 
 ## ビルド自動化
 
